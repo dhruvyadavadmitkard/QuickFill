@@ -1,0 +1,10 @@
+# Only the backend and the sample documents go into the image. Secrets never do.
+*
+!backend
+!sample_data
+**/.env
+**/.env.*
+**/__pycache__
+**/.pytest_cache
+backend/tests
+backend/var

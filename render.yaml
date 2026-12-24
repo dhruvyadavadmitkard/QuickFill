@@ -1,0 +1,38 @@
+# Render Blueprint: the backend with a disk, plus PostgreSQL. Both are paid plans. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: quickfill-api
+    runtime: docker
+    plan: standard  # 2 GB of memory for OCR and the browser
+    numInstances: 1
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    disk:
+      name: quickfill-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: ENVIRONMENT
+        value: demo
+      - key: DEMO_MODE
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: quickfill-db
+          property: connectionString
+      # Render asks for these three. They are never stored in this file.
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+databases:
+  - name: quickfill-db
+    plan: basic-256mb
+    ipAllowList: []  # reachable from the backend only
